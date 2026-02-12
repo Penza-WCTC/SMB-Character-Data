@@ -1,3 +1,6 @@
+using System.Diagnostics.Metrics;
+using System.Globalization;
+using System.Linq.Expressions;
 using NLog;
 string path = Directory.GetCurrentDirectory() + "//nlog.config";
 
@@ -19,9 +22,9 @@ else
     List<UInt64> Ids = [];
     List<string> Names = [];
     List<string?> Descriptions = [];
-    List<string> Species = [];
-    List<string> First_Apperance = [];
-    List<int> Year_Created = [];
+    List<string?> Species = [];
+    List<string?> First_Apperance = [];
+    List<int?> Year_Created = [];
     // to populate the lists with data, read from the data file
     try
     {
@@ -87,15 +90,39 @@ else
                     // input character description
                     Console.WriteLine("Enter description:");
                     string? Description = Console.ReadLine();
-                    // Console.WriteLine($"{Id}, {Name}, {Description}");
+                    Console.WriteLine("Enter species:");
+                    string? species = Console.ReadLine();
+                    Console.WriteLine("Enter first apperance:");
+                    string? first_apperance = Console.ReadLine();
+
+                    int j = 1;
+                    string? year_created = "N/A";
+                    for (int i = 0; i < j; i++)
+                    {
+                        Console.WriteLine("Enter the numeric year created:");
+                        year_created = Console.ReadLine();
+                        try
+                        {
+                            int.Parse(year_created);
+                        }
+                        catch
+                        {
+                            Console.WriteLine("For example: 1994, 2026, ect.");
+                            j++;
+                        }
+                    }
+
                     // create file from data
                     StreamWriter sw = new(file, true);
-                    sw.WriteLine($"{Id},{Name},{Description}");
+                    sw.WriteLine($"{Id},{Name},{Description},{Species},{First_Apperance},{Year_Created}");
                     sw.Close();
                     // add new character details to Lists
                     Ids.Add(Id);
                     Names.Add(Name);
                     Descriptions.Add(Description);
+                    Species.Add(species);
+                    First_Apperance.Add(first_apperance);
+                    Year_Created.Add(int.Parse(year_created));
                     // log transaction
                     logger.Info($"Character id {Id} added");
                 }
@@ -115,6 +142,9 @@ else
                 Console.WriteLine($"Id: {Ids[i]}");
                 Console.WriteLine($"Name: {Names[i]}");
                 Console.WriteLine($"Description: {Descriptions[i]}");
+                Console.WriteLine($"Species: {Species[i]}");
+                Console.WriteLine($"First Appearance: {First_Apperance[i]}");
+                Console.WriteLine($"Year Created: {Year_Created[i]}");
                 Console.WriteLine();
             }
         }
