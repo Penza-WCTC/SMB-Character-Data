@@ -6,7 +6,7 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 
 logger.Info("Program started");
 
-string file = "dk.csv";
+string file = "mario.csv";
 // make sure movie file exists
 if (!File.Exists(file))
 {
@@ -19,6 +19,9 @@ else
     List<UInt64> Ids = [];
     List<string> Names = [];
     List<string?> Descriptions = [];
+    List<string> Species = [];
+    List<string> First_Apperance = [];
+    List<int> Year_Created = [];
     // to populate the lists with data, read from the data file
     try
     {
@@ -38,6 +41,12 @@ else
                 Names.Add(characterDetails[1]);
                 // 3rd array element contains character description
                 Descriptions.Add(characterDetails[2]);
+                // 4th array element contains species info
+                Species.Add(characterDetails[3]);
+                // 5th array element contains where they first appeared
+                First_Apperance.Add(characterDetails[4]);
+                // 6th array element contains when they first appeared
+                Year_Created.Add(int.Parse(characterDetails[5]));
             }
         }
         sr.Close();
